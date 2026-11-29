@@ -17,13 +17,16 @@ function s.initial_effect(c)
 end
 s.listed_names={CARD_BLUEEYES_W_DRAGON,CARD_ENDLESS_DARKNESS}
 s.listed_series={SET_BLUE_EYES,SET_CHAOS}
+function s.fusionmatfilter(c)
+	return c:IsAbleToDeck() and c:IsMonster() and (c:IsFaceup() or c:IsLocation(LOCATION_HAND))
+end
 local fusion_params={
 	fusfilter=function(c)
 		return c:IsSetCard(SET_BLUE_EYES)
 	end,
 	matfilter=aux.FALSE,
 	extrafil=function(e,tp,mg,sumtype)
-		return Duel.GetMatchingGroup(aux.NecroValleyFilter(Fusion.IsMonsterFilter(Card.IsAbleToDeck)),tp,LOCATION_HAND|LOCATION_GRAVE|LOCATION_REMOVED,0,nil)
+		return Duel.GetMatchingGroup(aux.NecroValleyFilter(s.fusionmatfilter),tp,LOCATION_HAND|LOCATION_GRAVE|LOCATION_REMOVED,0,nil)
 	end,
 	extraop=Fusion.ShuffleMaterial
 }

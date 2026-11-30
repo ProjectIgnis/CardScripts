@@ -69,7 +69,7 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 end
 function s.lplossop(e,tp,eg,ep,ev,re,r,rp)
 	local lp_loss=e:GetLabel()
-	if lp_loss()>0 then
+	if lp_loss>0 then
 		local lp=Duel.GetLP(tp)
 		Duel.Hint(HINT_CARD,0,id)
 		Duel.SetLP(tp,lp-lp_loss)

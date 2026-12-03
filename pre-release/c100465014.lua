@@ -33,14 +33,21 @@ function s.insectfilter(c)
 	return c:IsRace(RACE_INSECT) and c:HasLevel() and c:IsFaceup()
 end
 function s.cost(e,tp,eg,ep,ev,re,r,rp,chk)
-	if chk==0 then return Duel.CheckReleaseGroupCost(tp,s.costfilter,1,true,nil,nil,tp) end
+	e:SetLabel(100)
+	return true
+end
+function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
+	if chk==0 then
+		if e:GetLabel()~=100 then
+			return false
+		end
+		e:SetLabel(0)
+		return Duel.CheckReleaseGroupCost(tp,s.costfilter,1,true,nil,nil,tp)
+	end
 	local sc=Duel.SelectReleaseGroupCost(tp,s.costfilter,1,1,true,nil,nil,tp):GetFirst()
 	e:GetChainData().tributed_level=sc:GetLevel()
 	Duel.Release(sc,REASON_COST)
-end
-function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
 	local g=Duel.GetMatchingGroup(s.insectfilter,tp,LOCATION_MZONE,0,nil)
-	if chk==0 then return #g>0 end
 	Duel.SetOperationInfo(0,CATEGORY_LVCHANGE,g,#g,tp,e:GetChainData().tributed_level)
 	Duel.SetPossibleOperationInfo(0,CATEGORY_TOHAND,nil,1,tp,LOCATION_DECK)
 end

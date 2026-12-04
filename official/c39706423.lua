@@ -49,7 +49,7 @@ function s.tgfilter(c)
 	return c:IsRace(RACE_DINOSAUR) and c:IsAbleToGrave()
 end
 function s.excavtg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
-	if chkc then return chkc:IsLocation(LOCATION_MZONE) and not c:IsRace(RACE_DINOSAUR) and c:IsFaceup() end
+	if chkc then return chkc:IsLocation(LOCATION_MZONE) and not chkc:IsRace(RACE_DINOSAUR) and chkc:IsFaceup() end
 	if chk==0 then return Duel.IsExistingTarget(aux.FaceupFilter(aux.NOT(Card.IsRace),RACE_DINOSAUR),tp,LOCATION_MZONE,LOCATION_MZONE,1,nil)
 		and Duel.IsExistingMatchingCard(s.tgfilter,tp,LOCATION_DECK,0,1,nil) end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TARGET)

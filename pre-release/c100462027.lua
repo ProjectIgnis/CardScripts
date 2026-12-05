@@ -48,7 +48,7 @@ function s.efftg(e,tp,eg,ep,ev,re,r,rp,chk)
 	--● Add 1 "Magistus", "Endymion", or "Witchcrafter" Spell/Trap from your Deck to your hand, except "Epistle Magistus".
 	local option_1=Duel.IsExistingMatchingCard(s.filter,tp,LOCATION_DECK,0,1,nil)
 	--● If there are 4 or more face-up Spells on the field: Special Summon 1 Spellcaster monster from your Deck.
-	local option_2=Duel.IsExistingMatchingCard(aux.FaceupFilter(Card.IsSpell),tp,LOCATION_ONFIELD,LOCATION_ONFIELD,4,nil)
+	local option_2=Duel.IsExistingMatchingCard(aux.FaceupFilter(Card.IsSpell),tp,LOCATION_ONFIELD,LOCATION_ONFIELD,4,e:GetHandler())
 		and Duel.GetLocationCount(tp,LOCATION_MZONE)>0
 		and Duel.IsExistingMatchingCard(s.spfilter,tp,LOCATION_DECK,0,1,nil,e,tp)
 	if chk==0 then return option_1 or option_2 end

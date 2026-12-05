@@ -141,7 +141,8 @@ function s.spchk(e,tp,eg,ep,ev,re,r,rp)
 		Duel.ChangeAttackTarget(c)
 	end
 	local te,tg=Duel.GetChainInfo(ev+1,CHAININFO_TRIGGERING_EFFECT,CHAININFO_TARGET_CARDS)
-	if te and te~=re and te:IsHasProperty(EFFECT_FLAG_CARD_TARGET) and #tg==1
+	if not (tg:GetFirst():IsMonster() and tg:GetFirst():IsControler(tp)) then return end
+	if te and te~=re and te:IsHasProperty(EFFECT_FLAG_CARD_TARGET) and #tg==1 
 		and c:IsCanBeEffectTarget(te) and Duel.SelectEffectYesNo(tp,c,aux.Stringid(68823957,1)) then
 		Duel.ChangeTargetCard(ev+1,Group.FromCards(c))
 	end

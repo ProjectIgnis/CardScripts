@@ -160,7 +160,7 @@ function s.thfilter(c,e,tp)
 end
 function s.thtg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
 	local g=e:GetLabelObject():Filter(s.thfilter,nil,e,tp)
-	if chkc then return g:IsContains(chkc) and s.cfilter(thfilter,e,tp) end
+	if chkc then return g:IsContains(chkc) and s.thfilter(chkc,e,tp) end
 	if chk==0 then return #g>0 end
 	local tc=nil
 	if #g>1 then

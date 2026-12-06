@@ -2,7 +2,7 @@
 --Scrap Chimera
 local s,id=GetID()
 function s.initial_effect(c)
-	--Special Summon 1 "Scrap" Tuner monster from your GY
+	--When this card is Normal Summoned: You can target 1 "Scrap" Tuner in your GY; Special Summon that target.
 	local e1=Effect.CreateEffect(c)
 	e1:SetDescription(aux.Stringid(id,0))
 	e1:SetCategory(CATEGORY_SPECIAL_SUMMON)
@@ -20,19 +20,19 @@ function s.initial_effect(c)
 	e2:SetValue(s.synlimit)
 	c:RegisterEffect(e2)
 	--Other Synchro Materials when using this card must be "Scrap" monsters
-	local e4=Effect.CreateEffect(c)
-	e4:SetType(EFFECT_TYPE_SINGLE)
-	e4:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
-	e4:SetCode(EFFECT_SYNCHRO_MAT_RESTRICTION)
-	e4:SetValue(aux.TargetBoolFunction(Card.IsSetCard,SET_SCRAP))
-	c:RegisterEffect(e4)
+	local e3=Effect.CreateEffect(c)
+	e3:SetType(EFFECT_TYPE_SINGLE)
+	e3:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
+	e3:SetCode(EFFECT_SYNCHRO_MAT_RESTRICTION)
+	e3:SetValue(aux.TargetBoolFunction(Card.IsSetCard,SET_SCRAP))
+	c:RegisterEffect(e3)
 end
 s.listed_series={SET_SCRAP}
 function s.spfilter(c,e,tp)
 	return c:IsSetCard(SET_SCRAP) and c:IsType(TYPE_TUNER) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
 end
 function s.sumtg(e,tp,eg,ep,ev,re,r,rp,chk,chkc)
-	if chkc then return chkc:IsLocation(LOCATION_GRAVE) and chkc:IsControler(tp) and s.filter(chkc,e,tp) end
+	if chkc then return chkc:IsLocation(LOCATION_GRAVE) and chkc:IsControler(tp) and s.spfilter(chkc,e,tp) end
 	if chk==0 then return Duel.GetLocationCount(tp,LOCATION_MZONE)>0
 		and Duel.IsExistingTarget(s.spfilter,tp,LOCATION_GRAVE,0,1,nil,e,tp) end
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)

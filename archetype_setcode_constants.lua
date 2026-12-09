@@ -632,3 +632,4 @@ SET_THE_WINGED_DRAGON_OF_RA       = 0x1e7
 SET_REINDSURM                     = 0x1e8
 SET_WHITE_CROW                    = 0x1e9
 SET_BUNNILLIN                     = 0x1ea
+SET_SATISFACTION                  = 0x1eb

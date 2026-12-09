@@ -138,11 +138,11 @@ if not AnimeArchetype then
 	-- Number 3: Cicada King, Oily Cicada, Dream Cicada
 	Card.IsCicada=MakeCheck({0x50f},{4997565,79663524,5068132})
 
-	-- Champion (Checked 13/05/2024)
+	-- Champion (Checked 8/12/2026)
 	-- 王者
 	-- おうじゃ
-	-- Champion's Vigilance, Absolute King - Megaplunder
-	Card.IsChampion=MakeCheck({0x152f},{82382815,27553701})
+	-- Champion's Vigilance, Absolute King - Megaplunder, Champion's Pulse
+	Card.IsChampion=MakeCheck({0x152f},{82382815,27553701,46001505})
 
 	-- Clear クリアー (checked 07/29/2024)
 	-- Clear Vice Dragon/Clear World/Clear Wall
@@ -1093,16 +1093,16 @@ if not AnimeArchetype then
 	-- The Winged Dragon of Ra (Archetype)
 	-- The Winged Dragon of Ra/The Winged Dragon of Ra - Sphere Mode/The Winged Dragon of Ra - Immortal Phoenix
 	Card.IsTheWingedDragonofRa=MakeCheck({0x584},{10000010,10000080,10000090})
-	
+
 	--Harpie Lady Sisters (Archetype)
 	--Harpie Lady Sisters
 	Card.IsHarpieLadySisters=MakeCheck({0x1064},{12206212})
-	
+
 	--Helios (Archetype)
 	--Helios - The Primordial Sun/Helios Duo Megistus/Helios Trice Megistus
 	--Heliosphere Dragon/Elemental HERO Heliosphere
 	Card.IsHelios=MakeCheck(nil,{54493213,80887952,17286057,51043053,160214029})
-	
+
 	--Kangaroo (Archetype)
 	--Des Kangaroo/Kangaroo Champ
 	--Junk Robot Teapot Kangaroo

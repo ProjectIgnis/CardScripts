@@ -82,11 +82,6 @@ function Synchro.Condition(f1,min1,max1,f2,min2,max2,sub1,sub2,req1,req2,reqm)
 				local lv=c:GetLevel()
 				local g
 				local mgchk
-				if sub1 then
-					sub1=aux.OR(sub1,function(_c) return _c:IsHasEffect(EFFECT_CAN_BE_TUNER) and (not f1 or f1(_c,c,SUMMON_TYPE_SYNCHRO|MATERIAL_SYNCHRO,tp)) end)
-				else
-					sub1=function(_c) return _c:IsHasEffect(EFFECT_CAN_BE_TUNER) and (not f1 or f1(_c,c,SUMMON_TYPE_SYNCHRO|MATERIAL_SYNCHRO,tp)) end
-				end
 				if mg then
 					dg=mg
 					g=mg:Filter(Card.IsCanBeSynchroMaterial,c,c)
@@ -111,6 +106,18 @@ function Synchro.Condition(f1,min1,max1,f2,min2,max2,sub1,sub2,req1,req2,reqm)
 					if smat:IsExists(aux.NOT(Card.IsCanBeSynchroMaterial),1,nil,c) then return false end
 					pg:Merge(smat)
 					g:Merge(smat)
+				end
+				local function can_be_tuner_filter(mc)
+					local can_be_tuner_eff=mc:IsHasEffect(EFFECT_CAN_BE_TUNER)
+					if can_be_tuner_eff==nil then return false end
+					local can_be_tuner_eff_value=can_be_tuner_eff:GetValue()
+					return (can_be_tuner_eff_value==nil or type(can_be_tuner_eff_value)=="number" or can_be_tuner_eff_value(can_be_tuner_eff,mc,c,g))
+						and (not f1 or f1(mc,c,SUMMON_TYPE_SYNCHRO|MATERIAL_SYNCHRO,tp))
+				end
+				if sub1 then
+					sub1=aux.OR(sub1,can_be_tuner_filter)
+				else
+					sub1=can_be_tuner_filter
 				end
 				if g:IsExists(Synchro.CheckFilterChk,1,nil,f1,f2,sub1,sub2,c,tp) then
 					--if there is a monster with EFFECT_SYNCHRO_CHECK (Genomix Fighter/Mono Synchron)
@@ -464,11 +471,6 @@ function Synchro.Target(f1,min1,max1,f2,min2,max2,sub1,sub2,req1,req2,reqm)
 				local mgchk
 				local g
 				local dg
-				if sub1 then
-					sub1=aux.OR(sub1,function(_c) return _c:IsHasEffect(EFFECT_CAN_BE_TUNER) and (not f1 or f1(_c,c,SUMMON_TYPE_SYNCHRO|MATERIAL_SYNCHRO,tp)) end)
-				else
-					sub1=function(_c) return _c:IsHasEffect(EFFECT_CAN_BE_TUNER) and (not f1 or f1(_c,c,SUMMON_TYPE_SYNCHRO|MATERIAL_SYNCHRO,tp)) end
-				end
 				if mg then
 					mgchk=true
 					dg=mg
@@ -491,6 +493,18 @@ function Synchro.Target(f1,min1,max1,f2,min2,max2,sub1,sub2,req1,req2,reqm)
 				if smat then
 					pg:Merge(smat)
 					g:Merge(smat)
+				end
+				local function can_be_tuner_filter(mc)
+					local can_be_tuner_eff=mc:IsHasEffect(EFFECT_CAN_BE_TUNER)
+					if can_be_tuner_eff==nil then return false end
+					local can_be_tuner_eff_value=can_be_tuner_eff:GetValue()
+					return (can_be_tuner_eff_value==nil or type(can_be_tuner_eff_value)=="number" or can_be_tuner_eff_value(can_be_tuner_eff,mc,c,g))
+						and (not f1 or f1(mc,c,SUMMON_TYPE_SYNCHRO|MATERIAL_SYNCHRO,tp))
+				end
+				if sub1 then
+					sub1=aux.OR(sub1,can_be_tuner_filter)
+				else
+					sub1=can_be_tuner_filter
 				end
 				local tg
 				local ntg

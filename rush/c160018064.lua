@@ -29,8 +29,8 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 	local d=Duel.GetAttackTarget()
 	local a=Duel.GetAttacker()
 	local tg=Group.CreateGroup()
-	tg:AddCard(d)
-	tg:AddCard(a)
+	if d:IsAbleToHand() then tg:AddCard(d) end
+	if a:IsAbleToHand() then tg:AddCard(a) end
 	tg=tg:AddMaximumCheck()
 	Duel.SendtoHand(tg,nil,REASON_EFFECT)
 end

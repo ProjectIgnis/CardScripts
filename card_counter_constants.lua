@@ -136,6 +136,7 @@ TOKEN_BOMB                           = 22411610
 TOKEN_DUAL_AVATAR_SPIRIT             = 87669905
 TOKEN_ENGINE                         = 82556059
 TOKEN_FIREBALL                       = 23116809
+TOKEN_HAPPINA                        = 101404115
 TOKEN_HIPPO                          = 11050416
 TOKEN_IGNISTER                       = 11738490
 TOKEN_INSECT_MONSTER                 = 91512836

@@ -70,7 +70,7 @@ end
 function s.atkop(e,tp,eg,ep,ev,re,r,rp)
 	local bc1=Duel.GetBattleMonster(tp)
 	local bc2=bc1:GetBattleTarget()
-	if bc1:IsRelateToBattle() and bc2:IsRelateToBattle() then
+	if bc1:IsRelateToBattle() and bc2:IsRelateToBattle() and not bc1:IsImmuneToEffect(e) and not bc2:IsImmuneToEffect(e) then
 		local c=e:GetHandler()
 		local atk1=bc1:GetAttack()
 		local atk2=bc2:GetAttack()

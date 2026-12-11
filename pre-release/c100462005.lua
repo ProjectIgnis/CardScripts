@@ -56,7 +56,7 @@ function s.equipop(e,tp,eg,ep,ev,re,r,rp)
 	local chain_data=e:GetChainData()
 	local your_monster=chain_data.your_monster
 	local oppo_monster=chain_data.oppo_monster
-	if not (oppo_monster:IsRelateToEffect(e) and oppo_monster:IsControler(1-tp) and oppo_monster:IsFaceup()) then return end
+	if not (oppo_monster:IsRelateToEffect(e) and oppo_monster:IsControler(1-tp) and oppo_monster:IsFaceup()) or oppo_monster:IsImmuneToEffect(e) then return end
 	if your_monster:IsRelateToEffect(e) and your_monster:IsControler(tp) and your_monster:IsFaceup()
 		and Duel.GetLocationCount(tp,LOCATION_SZONE)>0
 		and Duel.Equip(tp,oppo_monster,your_monster) then

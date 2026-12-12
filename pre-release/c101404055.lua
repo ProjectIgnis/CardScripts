@@ -73,7 +73,7 @@ function s.thfilter(c)
 end
 function s.thtg(e,tp,eg,ep,ev,re,r,rp,chk)
 	local g=Duel.GetFieldGroup(tp,LOCATION_HAND,0)
-	if chk==0 then return #g==g:FilterCount(Card.IsDiscardable,nil,REASON_EFFECT)
+	if chk==0 then return #g>0 and #g==g:FilterCount(Card.IsDiscardable,nil,REASON_EFFECT)
 		and Duel.IsExistingMatchingCard(s.thfilter,tp,LOCATION_DECK,0,1,nil) end
 	Duel.SetOperationInfo(0,CATEGORY_HANDES,nil,0,tp,#g)
 	Duel.SetOperationInfo(0,CATEGORY_TOHAND,nil,1,tp,LOCATION_DECK)

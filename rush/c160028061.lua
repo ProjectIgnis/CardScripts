@@ -33,7 +33,7 @@ function s.extraop(mat,e,tp,eg,ep,ev,re,r,rp,tc)
 	mat:Clear()
 end
 function s.forcedgroup(c,e,tp)
-	return c:IsLocation(LOCATION_GRAVE)
+	return c:IsLocation(LOCATION_GRAVE) and c:IsControler(1-tp)
 end
 function s.stage2(mg,e,tp,eg,ep,ev,re,r,rp,tc)
 	--Prevent non-EARTH Galaxy from attacking

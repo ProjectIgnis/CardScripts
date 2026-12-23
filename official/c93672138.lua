@@ -39,7 +39,9 @@ function s.spfilter(c,e,tp)
 	return c:IsSetCard({SET_KI_SIKIL,SET_LIL_LA}) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
 end
 function s.sprescon(sg)
-	return sg:FilterCount(Card.IsSetCard,nil,SET_KI_SIKIL)<2 and sg:FilterCount(Card.IsSetCard,nil,SET_LIL_LA)<2
+	return #sg<=1 or (#sg==2
+		and sg:FilterCount(Card.IsSetCard,nil,SET_KI_SIKIL)>=1
+		and sg:FilterCount(Card.IsSetCard,nil,SET_LIL_LA)>=1)
 end
 function s.sptg(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return Duel.GetMZoneCount(tp,e:GetHandler())>0

@@ -625,8 +625,8 @@ SET_DIACTORUS                     = 0x1de
 SET_MEDIUS                        = 0x1df
 SET_MASQUERADE                    = 0x1e0
 SET_DOMINATORS                    = 0x1e2
---Pre-release archetypes
 SET_DRAGON_CARD                   = 0x1e5
+--Pre-release archetypes
 SET_SUN_GOD                       = 0x1e6
 SET_THE_WINGED_DRAGON_OF_RA       = 0x1e7
 SET_REINDSURM                     = 0x1e8

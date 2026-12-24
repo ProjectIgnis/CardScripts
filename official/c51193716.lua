@@ -75,9 +75,9 @@ function s.efftg(e,tp,eg,ep,ev,re,r,rp,chk)
 	--● They Special Summon 1 monster from their GY
 	local option_3=Duel.GetLocationCount(tp,LOCATION_MZONE)>0
 		and Duel.IsExistingMatchingCard(Card.IsCanBeSpecialSummoned,tp,LOCATION_GRAVE,0,1,nil,e,0,tp,false,false)
-	if chk==0 then return (option_1 or option_2 or option_3) and not c:HasFlagEffect(id+100+tp) end
+	if chk==0 then return (option_1 or option_2 or option_3) and not c:HasFlagEffect(id+1+tp) end
 	--Once per Chain per player
-	c:RegisterFlagEffect(id+100+tp,RESET_EVENT|RESETS_STANDARD|RESET_CHAIN,0,1)
+	c:RegisterFlagEffect(id+1+tp,RESET_EVENT|RESETS_STANDARD|RESET_CHAIN,0,1)
 	local choice=Duel.SelectEffect(tp,
 		{option_1,aux.Stringid(id,3)},
 		{option_2,aux.Stringid(id,4)},

@@ -1,6 +1,6 @@
---The Legendary Gambler
---scripted by: UnknownGuest
---Fixed by Rundas
+--伝説のギャンブラー
+--The Legendary Gambler (anime)
+--scripted by: UnknownGuest, updated by Rundas
 local s,id=GetID()
 function s.initial_effect(c)
 	--Activate
@@ -8,7 +8,7 @@ function s.initial_effect(c)
 	e1:SetType(EFFECT_TYPE_ACTIVATE)
 	e1:SetCode(EVENT_FREE_CHAIN)
 	c:RegisterEffect(e1)
-	--dice
+	--When your opponent rolls a six-sided die to activate a card or effect, you can roll a six-sided die. If your die result is equal to or higher than your opponent's, negate your opponent's card effect
 	local e2=Effect.CreateEffect(c)
 	e2:SetCategory(CATEGORY_DISABLE)
 	e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)

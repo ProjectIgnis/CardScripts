@@ -50,8 +50,10 @@ function s.eqeffect(c,tc)
 	c:RegisterEffect(e1)
 	--Cannot be returned to the hand or Deck
 	local e2=Effect.CreateEffect(c)
-	e2:SetType(EFFECT_TYPE_EQUIP)
+	e2:SetType(EFFECT_TYPE_FIELD)
 	e2:SetCode(EFFECT_CANNOT_TO_DECK)
+	e2:SetRange(LOCATION_SZONE)
+	e2:SetTargetRange(LOCATION_ONFIELD,0)
 	e2:SetValue(s.indtg2)
 	c:RegisterEffect(e2)
 	local e3=e2:Clone()
@@ -69,5 +71,8 @@ function s.eqlimit(e,c)
 	return c:IsFaceup()
 end
 function s.indtg2(e,c,rp,reason,re)
-    return reason==REASON_EFFECT
+	if e:GetHandler():GetEquipTarget():IsMaximumMode() then 
+		return c:IsMaximumMode() and reason==REASON_EFFECT
+	end
+    return c==e:GetHandler():GetEquipTarget() and reason==REASON_EFFECT
 end

@@ -24,8 +24,10 @@ function s.initial_effect(c)
 	c:RegisterEffect(e3)
 	--Cannot be returned to the hand or Deck
 	local e4=Effect.CreateEffect(c)
-	e4:SetType(EFFECT_TYPE_EQUIP)
+	e4:SetType(EFFECT_TYPE_FIELD)
 	e4:SetCode(EFFECT_CANNOT_TO_DECK)
+	e4:SetRange(LOCATION_SZONE)
+	e4:SetTargetRange(LOCATION_ONFIELD,0)
 	e4:SetCondition(s.indcond)
 	e4:SetValue(s.indtg2)
 	c:RegisterEffect(e4)
@@ -49,5 +51,8 @@ function s.indcond(e)
 	return Duel.IsTurnPlayer(1-e:GetHandlerPlayer())
 end
 function s.indtg2(e,c,rp,reason,re)
-    return reason==REASON_EFFECT
+	if e:GetHandler():GetEquipTarget():IsMaximumMode() then 
+		return c:IsMaximumMode() and reason==REASON_EFFECT
+	end
+    return c==e:GetHandler():GetEquipTarget() and reason==REASON_EFFECT
 end

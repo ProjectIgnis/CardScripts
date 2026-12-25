@@ -1,4 +1,4 @@
---JP name
+--インポスター・シフト
 --Imposter Shift
 --scripted by pyrQ
 local s,id=GetID()

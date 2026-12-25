@@ -1,4 +1,4 @@
---JP name
+--昏淆するミクシィア
 --Mixousia the Confounder
 --scripted by Naim
 local s,id=GetID()

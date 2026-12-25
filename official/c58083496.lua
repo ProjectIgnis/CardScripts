@@ -1,4 +1,4 @@
---JP name
+--オッドアイズ・オーバーライド・ドラゴン
 --Odd-Eyes Override Dragon
 --Scripted by Eerie Code
 local s,id=GetID()

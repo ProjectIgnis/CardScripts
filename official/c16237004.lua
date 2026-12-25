@@ -1,4 +1,4 @@
---JP name
+--魔解騎士シャーマナイト
 --Shamanite Shamanknight
 --scripted by Naim
 local s,id=GetID()

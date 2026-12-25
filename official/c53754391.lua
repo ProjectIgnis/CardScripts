@@ -1,4 +1,4 @@
---JP name
+--崩電スネアクロウ
 --Thundercrash Snarecrow
 --Scripted by The Razgriz
 local s,id=GetID()

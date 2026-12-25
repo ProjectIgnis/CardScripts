@@ -1,4 +1,4 @@
---JP name
+--猜疑神パラノイア
 --Distrust Paranoia
 --Scripted by The Razgriz
 local s,id=GetID()

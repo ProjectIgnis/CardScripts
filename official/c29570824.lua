@@ -47,12 +47,11 @@ function s.initial_effect(c)
 	e4:SetTarget(s.thtg)
 	e4:SetOperation(s.thop)
 	c:RegisterEffect(e4)
-	--Negate the effects of 1 Effect Monster your opponent controls until the end of this turn
+	--FLIP: Negate the effects of 1 Effect Monster your opponent controls until the end of this turn
 	local e5=Effect.CreateEffect(c)
 	e5:SetDescription(aux.Stringid(id,3))
 	e5:SetCategory(CATEGORY_DISABLE)
-	e5:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_F)
-	e5:SetCode(EVENT_FLIP)
+	e5:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_FLIP)
 	e5:SetOperation(s.disop)
 	c:RegisterEffect(e5)
 end

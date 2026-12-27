@@ -50,7 +50,6 @@ function s.cost(e,tp,eg,ep,ev,re,r,rp,chk)
 	Duel.Remove(rg,POS_FACEDOWN,REASON_COST)
 end
 function s.banfilter(c,tp)
-	Debug.Message(c:GetLevel())
 	return c:IsSetCard(SET_TRIREALM_RIFT) and c:HasLevel() and c:GetOriginalLevel()<=4
 		and c:IsAbleToRemove(tp,POS_FACEDOWN) and c:IsFaceup() and Duel.GetMZoneCount(tp,c)>0
 end

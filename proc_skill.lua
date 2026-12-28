@@ -7,6 +7,28 @@ SKILL_COVER =   300000000
 VRAINS_SKILL_COVER  =   300000001
 
 EFFECT_NEGATE_SKILL =   152000015
+
+function Auxiliary.EndDuelWithMultipleSkills(e,tp,eg,ep,ev,re,r,rp)
+	local p1,p2=0,1
+	local skills_p1=Duel.GetMatchingGroupCount(Card.IsType,p1,LOCATION_DECK,0,nil,TYPE_SKILL)
+	local skills_p2=Duel.GetMatchingGroupCount(Card.IsType,p2,LOCATION_DECK,0,nil,TYPE_SKILL)
+	if skills_p1>0 then
+		Debug.Message("A duel was finished due to "..tostring(skills_p1).."  skills detected.")
+		Duel.Win(p2,0x7)
+	elseif skills_p2>0 then
+		Debug.Message("A duel was finished due to "..tostring(skills_p2).."  skills detected.")
+		Duel.Win(p1,0x7)
+	end
+	e:Reset()
+end
+
+local room_encerration=Effect.GlobalEffect()
+room_encerration:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+room_encerration:SetCode(EVENT_STARTUP)
+room_encerration:SetProperty(EFFECT_FLAG_UNCOPYABLE+EFFECT_FLAG_CANNOT_DISABLE)
+room_encerration:SetOperation(Auxiliary.EndDuelWithMultipleSkills)
+Duel.RegisterEffect(room_encerration,0)
+
 --c: the card you want the cover (card)
 --coverNum: the number of the cover, for ex, for the second cover, you pass 2 as a parameter (int)
 function Auxiliary.GetCover(c,coverNum)

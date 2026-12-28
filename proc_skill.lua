@@ -12,10 +12,10 @@ function Auxiliary.EndDuelWithMultipleSkills(e,tp,eg,ep,ev,re,r,rp)
 	local p1,p2=0,1
 	local skills_p1=Duel.GetMatchingGroupCount(Card.IsType,p1,LOCATION_DECK,0,nil,TYPE_SKILL)
 	local skills_p2=Duel.GetMatchingGroupCount(Card.IsType,p2,LOCATION_DECK,0,nil,TYPE_SKILL)
-	if skills_p1>0 then
+	if skills_p1>1 then
 		Debug.Message("A duel was finished due to "..tostring(skills_p1).."  skills detected.")
 		Duel.Win(p2,0x7)
-	elseif skills_p2>0 then
+	elseif skills_p2>1 then
 		Debug.Message("A duel was finished due to "..tostring(skills_p2).."  skills detected.")
 		Duel.Win(p1,0x7)
 	end

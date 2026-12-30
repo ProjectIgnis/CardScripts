@@ -2,7 +2,7 @@
 --Familiar-Possessed - Aussa
 local s,id=GetID()
 function s.initial_effect(c)
-	--spsummon proc
+	--You can Special Summon this card (from your hand or Deck) by sending 1 face-up "Aussa the Earth Charmer" and 1 face-up EARTH monster from your Monster Zone to the GY
 	local e1=Effect.CreateEffect(c)
 	e1:SetType(EFFECT_TYPE_FIELD)
 	e1:SetCode(EFFECT_SPSUMMON_PROC)
@@ -13,8 +13,8 @@ function s.initial_effect(c)
 	e1:SetOperation(s.spop)
 	c:RegisterEffect(e1)
 end
-s.listed_names={37970940}
-function s.spfilter1(c,tp)
+s.listed_names={37970940} --"Aussa the Earth Charmer"
+function s.spfilter1(c)
 	return c:IsFaceup() and c:IsCode(37970940) and c:IsAbleToGraveAsCost()
 end
 function s.spfilter2(c)
@@ -42,7 +42,6 @@ function s.sptg(e,tp,eg,ep,ev,re,r,rp,c)
 	g1:Merge(g2)
 	local g=aux.SelectUnselectGroup(g1,e,tp,2,2,s.rescon,1,tp,HINTMSG_TOGRAVE)
 	if #g>0 then
-		g:KeepAlive()
 		e:SetLabelObject(g)
 		return true
 	end
@@ -53,11 +52,10 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp,c)
 	if not g then return end
 	Duel.SendtoGrave(g,REASON_COST)
 	Duel.ShuffleDeck(tp)
-	--pierce
+	--If this card Special Summoned by its own effect attacks a Defense Position monster, inflict piercing battle damage.
 	local e1=Effect.CreateEffect(e:GetHandler())
 	e1:SetType(EFFECT_TYPE_SINGLE)
 	e1:SetCode(EFFECT_PIERCE)
 	e1:SetReset(RESET_EVENT|RESETS_STANDARD_DISABLE&~RESET_TOFIELD)
 	e:GetHandler():RegisterEffect(e1)
-	g:DeleteGroup()
 end

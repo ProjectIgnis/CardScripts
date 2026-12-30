@@ -394,7 +394,10 @@ function Fusion.OperationMixRep(insf,sub,fun1,minc,maxc,...)
 					Duel.ConfirmCards(1-tp,mg)
 					if mg:IsExists(Card.IsLocation,1,nil,LOCATION_HAND) then sfhchk=true end
 				end
-				while #sg<maxc+#funs do
+				local cap=maxc+#funs
+		if Fusion.CheckExact then cap=math.min(cap,Fusion.CheckExact) end
+		if Fusion.CheckMax then cap=math.min(cap,Fusion.CheckMax) end
+		while #sg<cap do
 					local cg=mg:Filter(Fusion.SelectMixRep,sg,tp,mg,sg,mustg,c,sub,sub,contact,sumtype,chkf,fun1,minc,maxc,table.unpack(funs))
 					if #cg==0 then break end
 					local finish=Fusion.CheckMixRepGoal(tp,sg,mustg,c,sub,sub,contact,sumtype,chkf,fun1,minc,maxc,table.unpack(funs)) and not Fusion.CheckExact and not (Fusion.CheckMin and #sg<Fusion.CheckMin)
@@ -464,11 +467,12 @@ function Fusion.CheckMixRepTemplate(c,cond,tp,mg,sg,mustg,g,fc,sub,sub2,contact,
 	end
 	return false
 end
-function Fusion.CheckMixRepSelectedCond(tp,mg,sg,mustg,g,...)
+function Fusion.CheckMixRepSelectedCond(tp,mg,sg,mustg,g,fc,sub,sub2,contact,sumtype,chkf,fun1,minc,maxc,...)
+	if #sg-#g>maxc+#{...} then return false end
 	if #g<#sg then
-		return sg:IsExists(Fusion.CheckMixRepSelected,1,g,tp,mg,sg,mustg,g,...)
+		return sg:IsExists(Fusion.CheckMixRepSelected,1,g,tp,mg,sg,mustg,g,fc,sub,sub2,contact,sumtype,chkf,fun1,minc,maxc,...)
 	else
-		return Fusion.CheckSelectMixRep(tp,mg,sg,mustg,g,...)
+		return Fusion.CheckSelectMixRep(tp,mg,sg,mustg,g,fc,sub,sub2,contact,sumtype,chkf,fun1,minc,maxc,...)
 	end
 end
 function Fusion.CheckMixRepSelected(c,...)
@@ -523,6 +527,7 @@ function Fusion.SelectMixRep(c,tp,mg,sg,mustg,fc,sub,sub2,contact,sumtype,chkf,f
 		if Fusion.CheckMin>(maxc+totalcount) then return false end
 		minc=math.max(minc,Fusion.CheckMin-totalcount)
 	end
+	if #sg>=maxc+totalcount then return false end
 	--c has the fusion limit
 	if not contact and c:IsHasEffect(EFFECT_FUSION_MAT_RESTRICTION) then
 		local eff={c:GetCardEffect(EFFECT_FUSION_MAT_RESTRICTION)}

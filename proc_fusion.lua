@@ -395,9 +395,9 @@ function Fusion.OperationMixRep(insf,sub,fun1,minc,maxc,...)
 					if mg:IsExists(Card.IsLocation,1,nil,LOCATION_HAND) then sfhchk=true end
 				end
 				local cap=maxc+#funs
-		if Fusion.CheckExact then cap=math.min(cap,Fusion.CheckExact) end
-		if Fusion.CheckMax then cap=math.min(cap,Fusion.CheckMax) end
-		while #sg<cap do
+				if Fusion.CheckExact then cap=math.min(cap,Fusion.CheckExact) end
+				if Fusion.CheckMax then cap=math.min(cap,Fusion.CheckMax) end
+				while #sg<cap do
 					local cg=mg:Filter(Fusion.SelectMixRep,sg,tp,mg,sg,mustg,c,sub,sub,contact,sumtype,chkf,fun1,minc,maxc,table.unpack(funs))
 					if #cg==0 then break end
 					local finish=Fusion.CheckMixRepGoal(tp,sg,mustg,c,sub,sub,contact,sumtype,chkf,fun1,minc,maxc,table.unpack(funs)) and not Fusion.CheckExact and not (Fusion.CheckMin and #sg<Fusion.CheckMin)

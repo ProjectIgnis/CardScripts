@@ -31,7 +31,7 @@ function s.initial_effect(c)
 	e2:SetOperation(s.spop)
 	e2:SetLabelObject(g)
 	c:RegisterEffect(e2)
-	--
+	--Keep track of your WATER Link Monsters being destroyed
 	local e3=Effect.CreateEffect(c)
 	e3:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
 	e3:SetProperty(EFFECT_FLAG_CANNOT_DISABLE)

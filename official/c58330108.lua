@@ -88,7 +88,7 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp)
 	if gc==1 then
 		local g=Duel.GetMatchingGroup(nil,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,c)
 		Duel.Destroy(g,REASON_EFFECT)
-	elseif gc>=2
+	elseif gc>=2 then
 		local loc=LOCATION_ONFIELD
 		if gc>2 then loc=LOCATION_ONFIELD|LOCATION_GRAVE end
 		local g=Duel.GetMatchingGroup(s.rmfilter,tp,loc,loc,c)

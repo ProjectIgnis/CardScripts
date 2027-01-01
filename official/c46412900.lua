@@ -17,7 +17,7 @@ function s.initial_effect(c)
 	e0:SetOperation(s.spop)
 	e0:SetValue(1)
 	c:RegisterEffect(e0)
-	--Inflict 500 damage to your opponent for each banished Pyro monsters
+	--When Summoned this way: You can inflict 500 damage to your opponent for each banished Pyro monster, then you can Set 1 "Volcanic" Trap directly from your Deck
 	local e1=Effect.CreateEffect(c)
 	e1:SetDescription(aux.Stringid(id,0))
 	e1:SetCategory(CATEGORY_DAMAGE+CATEGORY_SET)
@@ -38,7 +38,7 @@ function s.initial_effect(c)
 end
 s.listed_names={id}
 s.listed_series={SET_BLAZE_ACCELERATOR,SET_VOLCANIC}
-function s.spcostfilter(c,tp)
+function s.spcostfilter(c)
 	return ((c:IsMonster() and c:IsRace(RACE_PYRO)) or c:IsSetCard(SET_BLAZE_ACCELERATOR))
 		and c:IsFaceup() and c:IsAbleToRemoveAsCost()
 end
@@ -58,7 +58,6 @@ function s.sptg(e,tp,eg,ep,ev,re,r,rp,chk,c)
 	local rg=Duel.GetMatchingGroup(s.spcostfilter,tp,LOCATION_ONFIELD|LOCATION_GRAVE,0,c)
 	local g=aux.SelectUnselectGroup(rg,e,tp,1,3,s.rescon,1,tp,HINTMSG_REMOVE,s.rescon,nil,true)
 	if #g>0 then
-		g:KeepAlive()
 		e:SetLabelObject(g)
 		return true
 	end
@@ -68,12 +67,12 @@ function s.spop(e,tp,eg,ep,ev,re,r,rp,c)
 	local g=e:GetLabelObject()
 	if not g then return end
 	Duel.Remove(g,POS_FACEUP,REASON_COST)
-	g:DeleteGroup()
 end
 function s.damsettg(e,tp,eg,ep,ev,re,r,rp,chk)
 	local g=Duel.GetMatchingGroup(aux.FaceupFilter(Card.IsRace,RACE_PYRO),tp,LOCATION_REMOVED,LOCATION_REMOVED,nil)
 	if chk==0 then return #g>0 end
 	Duel.SetOperationInfo(0,CATEGORY_DAMAGE,nil,0,1-tp,#g*500)
+	Duel.SetPossibleOperationInfo(0,CATEGORY_SET,nil,1,tp,LOCATION_DECK)
 end
 function s.setfilter(c)
 	return c:IsSetCard(SET_VOLCANIC) and c:IsTrap() and c:IsSSetable()

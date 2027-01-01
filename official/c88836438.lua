@@ -23,7 +23,7 @@ end
 function s.spfilter(c,e,tp,set)
 	return c:IsSetCard(set) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
 end
-function s.rmfilter(c,tp)
+function s.rmfilter(c)
 	return c:IsAbleToRemove() and c:IsFaceup() and (c:IsLevel(2) or c:IsRank(2) or c:IsLink(2))
 end
 function s.actcost(e,tp,eg,ep,ev,re,r,rp,chk)

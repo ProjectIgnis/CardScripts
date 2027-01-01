@@ -3,7 +3,7 @@
 --Scripted by Hatter
 local s,id=GetID()
 function s.initial_effect(c)
-	--Special Summon this card
+	--During your opponent's turn, if you control no monsters, or only "Vanquish Soul" monsters, in your Main Monster Zone (Quick Effect): You can Special Summon this card from your hand
 	local e1=Effect.CreateEffect(c)
 	e1:SetDescription(aux.Stringid(id,0))
 	e1:SetCategory(CATEGORY_SPECIAL_SUMMON)
@@ -17,7 +17,9 @@ function s.initial_effect(c)
 	e1:SetTarget(s.sptg)
 	e1:SetOperation(s.spop)
 	c:RegisterEffect(e1)
-	--Gain 3000 DEF, OR Gain 3000 ATK
+	--(Quick Effect): You can activate 1 of these effects, by revealing monster(s) in your hand with the listed Attribute(s);
+	--● FIRE: This card gains 3000 DEF until the end of this turn.
+	--● DARK & EARTH: This card gains 3000 ATK until the end of this turn.
 	local e2=Effect.CreateEffect(c)
 	e2:SetDescription(aux.Stringid(id,1))
 	e2:SetType(EFFECT_TYPE_QUICK_O)
@@ -37,7 +39,7 @@ function s.opccost(e,tp,eg,ep,ev,re,r,rp,chk)
 	if chk==0 then return Duel.GetFlagEffect(tp,id)==0 end
 	Duel.RegisterFlagEffect(tp,id,RESET_CHAIN,0,1)
 end
-function s.spconfilter(c,tp)
+function s.spconfilter(c)
 	return c:IsFacedown() or not c:IsSetCard(SET_VANQUISH_SOUL)
 end
 function s.spcon(e,tp,eg,ep,ev,re,r,rp)

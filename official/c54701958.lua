@@ -39,7 +39,7 @@ end
 s.listed_series={SET_LUNALIGHT}
 s.material_setcode={SET_LUNALIGHT}
 s.listed_names={24550676} --"Lunalight Leo Dancer"
-function s.descostfilter(c,tp)
+function s.descostfilter(c)
 	return c:IsSetCard(SET_LUNALIGHT) and c:IsAbleToGraveAsCost()
 end
 function s.descost(e,tp,eg,ep,ev,re,r,rp,chk)
